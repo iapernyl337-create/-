@@ -7,15 +7,14 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from flask import Flask
 
 # ==================== НАСТРОЙКИ ====================
-TOKEN = "8803685447:AAECs7Ke3TVpuWNh3BZzQCARVfNUMme0hVI"
-CHANNEL_USERNAME = "@Rhubreal"  # Укажи юзернейм своего канала
-KEY_TO_GIVE = "RHUB-BYPASS-2026-KEY-XYZ"  # Сам ключ, который получит пользователь
+TOKEN = "8803685447:AAECs7Ke3TVpuWNh3BzZQCARVfNUMme0hvI"
+CHANNEL_USERNAME = "@Rhubreal"
+KEY_TO_GIVE = "RHUB-BYPASS-2026-KEY-XYZ"
 # ===================================================
 
 bot = Bot(token=TOKEN)
 dp = Dispatcher()
 
-# Веб-сервер для удержания бота 24/7 на Render
 app = Flask('')
 
 @app.route('/')
@@ -30,35 +29,26 @@ def keep_alive():
     t = Thread(target=run_web)
     t.start()
 
-
-# Проверка подписки пользователя на канал
 async def check_subscription(user_id: int) -> bool:
     try:
         member = await bot.get_chat_member(chat_id=CHANNEL_USERNAME, user_id=user_id)
-        # Статусы, при которых считается, что пользователь подписан
         if member.status in ["member", "creator", "administrator"]:
             return True
     except Exception:
         pass
     return False
 
-
-# Команда /start
 @dp.message(Command("start"))
 async def start_cmd(message: types.Message):
     user_id = message.from_user.id
-    
-    # Проверяем, подписан ли
     is_subbed = await check_subscription(user_id)
     
     if is_subbed:
-        # Если подписан — сразу даем ключ
         await message.answer(
             f"🎉 Спасибо за подписку!\n\nВот твой ключ доступа:\n`{KEY_TO_GIVE}`",
             parse_mode="Markdown"
         )
     else:
-        # Если не подписан — показываем кнопку подписки и кнопку проверки
         keyboard = InlineKeyboardMarkup(inline_keyboard=[
             [InlineKeyboardButton(text="📢 Подписаться на канал", url=f"https://t.me/{CHANNEL_USERNAME.replace('@', '')}")],
             [InlineKeyboardButton(text="✅ Я подписался(-ась)", callback_data="check_sub")]
@@ -69,8 +59,6 @@ async def start_cmd(message: types.Message):
             parse_mode="Markdown"
         )
 
-
-# Обработка нажатия на кнопку проверки подписки
 @dp.callback_query(F.data == "check_sub")
 async def process_check_sub(callback: types.CallbackQuery):
     user_id = callback.from_user.id
@@ -83,7 +71,6 @@ async def process_check_sub(callback: types.CallbackQuery):
         )
     else:
         await callback.answer("❌ Ты еще не подписался на канал!", show_alert=True)
-
 
 async def main():
     keep_alive()
