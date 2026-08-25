@@ -8,7 +8,7 @@ from flask import Flask
 
 # ==================== НАСТРОЙКИ ====================
 TOKEN = "8803685447:AAECs7Ke3TVpuWNh3BZzQCARVfNUMme0hVI"
-CHANNEL_USERNAME = "@Rhubreal"  # Укажи юзернейм своего канала (например, @my_channel)
+CHANNEL_USERNAME = "@Rhubreal"  # Укажи юзернейм своего канала
 KEY_TO_GIVE = "RHUB-BYPASS-2026-KEY-XYZ"  # Сам ключ, который получит пользователь
 # ===================================================
 
