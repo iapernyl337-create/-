@@ -7,7 +7,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from flask import Flask
 
 # ==================== НАСТРОЙКИ ====================
-TOKEN = os.getenv("BOT_TOKEN")  # Токен берется из переменных окружения Render
+TOKEN = os.getenv("8803685447:AAECs7Ke3TVpuWNh3BzZQCARVfNUMme0hvI")  # Токен берется из переменных окружения Render
 CHANNEL_USERNAME = "@Rhubreal"  # Укажи юзернейм своего канала (например, @my_channel)
 KEY_TO_GIVE = "RHUB-BYPASS-2026-KEY-XYZ"  # Сам ключ, который получит пользователь
 # ===================================================
