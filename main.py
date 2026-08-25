@@ -7,7 +7,7 @@ from aiogram.types import InlineKeyboardMarkup, InlineKeyboardButton
 from flask import Flask
 
 # ==================== НАСТРОЙКИ ====================
-TOKEN = os.getenv("8803685447:AAECs7Ke3TVpuWNh3BzZQCARVfNUMme0hvI")  # Токен берется из переменных окружения Render
+TOKEN = "8803685447:AAECs7Ke3TVpUWNh3BZzQCARVFNUmMe0hvi"  # Твой токен # Токен берется из переменных окружения Render
 CHANNEL_USERNAME = "@Rhubreal"  # Укажи юзернейм своего канала (например, @my_channel)
 KEY_TO_GIVE = "RHUB-BYPASS-2026-KEY-XYZ"  # Сам ключ, который получит пользователь
 # ===================================================
@@ -54,7 +54,7 @@ async def start_cmd(message: types.Message):
     if is_subbed:
         # Если подписан — сразу даем ключ
         await message.answer(
-            f"🎉 Спасибо за подписку!\n\nВот твой ключ доступа:\n`{KEY_TO_GNEY if 'KEY_TO_GNEY' in locals() else KEY_TO_GIVE}`",
+            f"🎉 Спасибо за подписку!\n\nВот твой ключ доступа:\n`{KEY_TO_GIVE}`",
             parse_mode="Markdown"
         )
     else:
